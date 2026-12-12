@@ -211,8 +211,17 @@ details li{margin:4px 0}
 
     <article class="card" data-cat="minecraft tools">
       <h3><a class="logo" href="https://modrinth.com/mod/mod-sync" aria-label="ModSync on Modrinth" title="Open ModSync on Modrinth"><img src="modsync.png" alt="ModSync logo" width="48" height="48"></a><a href="https://github.com/sohamc2007/ModSync-Server">ModSync</a> <span class="badge pub">server public</span> <span class="badge priv">client private</span> <a class="badge pub" href="https://modrinth.com/mod/mod-sync">Modrinth · 11k+ downloads ↗</a></h3>
-      <p>A server plugin and Fabric client mod that let admins enforce modpack rules. Each connection is checked with a SHA-512 challenge-response handshake, and every player gets an audit log of their mods.</p>
+      <p>A client-server tool that lets Minecraft server admins control which mods and resource packs a player's client uses. A Paper or Spigot plugin on the server works with a Fabric mod on the client, and it has over 11,000 downloads on Modrinth.</p>
       <p class="why"><b>Why I built it</b>I wanted to stop players using mods to gain an unfair advantage over everyone else.</p>
+      <details>
+        <summary>What it does</summary>
+        <ul>
+          <li>One-time anti-cheat scan of the mod folder and running threads, instead of constant server-side checks.</li>
+          <li>Handshake uses SHA-512 with a server-side pepper and a unique challenge for every connection. Each device gets its own key tied to the player's username, and a mismatch means a kick.</li>
+          <li>Logs every player's mods and resource packs, with a history of changes, and can request a screenshot to catch X-ray texture packs.</li>
+          <li>Works with Geyser and Floodgate, so Bedrock players are skipped.</li>
+        </ul>
+      </details>
       <ul class="stack"><li>Java</li><li>Spigot / Paper</li><li>Fabric</li><li>Hashing</li></ul>
     </article>
 
